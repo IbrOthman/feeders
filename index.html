@@ -225,7 +225,7 @@ new ResizeObserver(reset).observe(vw);
 async function render(url){
   const my=++job;$("#ld").hidden=false;cv.style.visibility="hidden";
   try{
-    const pdf=await pdfjsLib.getDocument(url).promise;const pg=await pdf.getPage(1);
+    const pdf=await pdfjsLib.getDocument({url,disableFontFace:true}).promise;const pg=await pdf.getPage(1);
     const v0=pg.getViewport({scale:1});const k=Math.min(3800/Math.max(v0.width,v0.height),(innerWidth<700?2.6:4));
     const vp=pg.getViewport({scale:k});cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);CW=cv.width;CH=cv.height;
     const ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,CW,CH);
