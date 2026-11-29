@@ -1,6 +1,6 @@
 # build_site.py : site/ from out/pdf/* indexes (only feeders that passed all checks get a PDF link)
 import json,os,shutil,glob,urllib.parse
-O='/home/claude/out/pdf'; S='/home/claude/site'; MONTH='11-2026'
+O=os.environ.get('OUT','/home/claude/out/pdf'); S=os.environ.get('SITE','/home/claude/site'); MONTH='11-2026'
 REG={'r33':('بريدة','33'),'u33':('عنيزة','33'),'m33':('المذنب','33'),'q33':('القبة','33'),'r138':('بريدة','13.8'),'u138':('عنيزة','13.8'),'m138':('المذنب','13.8')}
 SKIP={('r33','AW4'),('r33','AW6'),('r33','AW7'),('r33','AW9'),('q33','AW1'),('q33','AW5'),('q33','AW10'),('q33','AW12')}   # AW feeders: network is in the other file
 HOLD=set(json.load(open('/home/claude/eng/hold.json'))) if os.path.exists('/home/claude/eng/hold.json') else set()   # feeders held back after review
@@ -9,6 +9,10 @@ names={}
 for r in ('r33','u33','m33','q33'):
     for f in pickle.load(open('/home/claude/dxf/%s/feeders33.pkl'%r,'rb')): names[(r,f['feeder'],f['st_no'])]=f.get('st_name','')
 shutil.rmtree(S+'/pdf',ignore_errors=True)
+# full region maps (region_map.py): vector PDF for the preview + small picture for the page
+os.makedirs(S+'/maps',exist_ok=True); os.makedirs(S+'/img',exist_ok=True)
+for fn in glob.glob('/home/claude/out/maps/*'):
+    shutil.copy(fn,S+('/maps/' if fn.endswith('.pdf') else '/img/')+os.path.basename(fn))
 DATA=[]; stat={}
 for code,(rg,v) in REG.items():
     idx=json.load(open('%s/%s/index_%s.json'%(O,code,code)))

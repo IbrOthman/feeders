@@ -1,7 +1,7 @@
 import os,pickle,math,re,collections,sys
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 matplotlib.rcParams['lines.scale_dashes']=False
-matplotlib.rcParams['pdf.fonttype']=42
+matplotlib.rcParams['pdf.fonttype']=int(os.environ.get('PDFFONT','3'))
 from matplotlib.collections import LineCollection
 import matplotlib.font_manager as fm
 TITLEFONT='TitleBold.ttf'

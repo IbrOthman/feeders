@@ -33,7 +33,11 @@ main{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:flex;flex-dir
 .vl.on{background:linear-gradient(90deg,#1340B8,#1A62D8);color:#fff}
 .vl:disabled{opacity:.35;cursor:not-allowed}
 .rmaps{margin-top:14px;border:1px solid #E2E8F2;border-radius:12px;background:#fff;aspect-ratio:44/34;max-height:520px;width:100%;overflow:hidden;position:relative}
+.rmaps{cursor:zoom-in}
 .rmaps img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
+.mapv{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;font-weight:800;color:#1340B8;background:#fff;border:1.5px solid #C9D4E6;border-radius:10px;padding:6px 12px;min-height:40px;cursor:pointer;box-shadow:0 2px 6px rgba(16,40,90,.12)}
+.lang{font-family:inherit;font-size:14px;font-weight:800;color:#1340B8;background:#fff;border:0;border-radius:999px;min-width:44px;min-height:36px;padding:0 12px;cursor:pointer;box-shadow:0 1px 4px rgba(0,20,80,.25)}
+.hdr{display:flex;align-items:center;gap:8px}
 .cnt{position:absolute;bottom:10px;left:10px;background:rgba(19,64,184,.92);color:#fff;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700}
 .cnt b{font-size:18px;font-weight:800;margin-inline-end:4px}
 .fd{flex:1 1 300px}
@@ -61,7 +65,8 @@ main{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:flex;flex-dir
 .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .btn{font-family:inherit;text-decoration:none;font-size:13px;font-weight:700;padding:8px 4px;border-radius:12px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1.5px solid #D5DEEC;color:#1340B8;background:#F7FAFE;text-align:center;cursor:pointer}
 .btn.pri{background:linear-gradient(90deg,#1340B8,#1A62D8);color:#fff;border:none}
-.btn.wa{border-color:#1FB57A;color:#0B7356}
+.btn.wa{border-color:#25D366;color:#0B7356}
+.btn.wa svg{color:#25D366}
 .btn[aria-disabled=true]{opacity:.4;cursor:not-allowed;pointer-events:none}
 .msg{font-size:14px;color:#5B6270;background:#F5F8FD;border-radius:10px;padding:10px 12px}
 .regs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -76,11 +81,13 @@ main{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:flex;flex-dir
 .ovh button,.ovh a{font-family:inherit;background:#fff;color:#1340B8;border:0;border-radius:10px;min-height:40px;padding:0 14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}
 .vw{position:relative;flex:1;background:#fff;margin:0 10px 10px;border-radius:12px;overflow:hidden;touch-action:none;cursor:grab}
 .vw canvas{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none}
+.vw #hq{width:100%;height:100%;transform:none;pointer-events:none;visibility:hidden}
 .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1340B8;font-size:15px}
 .ld[hidden]{display:none}
 .zm{position:absolute;bottom:12px;left:12px;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;border:1px solid #E2E8F2;background:#fff}
 .zm button{font-family:inherit;width:44px;height:44px;border:0;border-top:1px solid #E2E8F2;background:#fff;font-size:20px;color:#1340B8;cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1FB6E8;outline-offset:2px}
+html[dir=ltr] .inp input{padding:11px 40px 11px 14px}html[dir=ltr] .inp svg{left:auto;right:13px}html[dir=ltr] .fname{text-align:left}html[dir=ltr] .reg .muted{text-align:left}html[dir=ltr] .cnt,html[dir=ltr] .zm{left:auto;right:12px}html[dir=ltr] .mapv{left:auto;right:10px}html[dir=ltr] .stripe{transform:scaleX(-1)}
 @media (max-width:640px){
  .rt{padding:5px 10px;font-size:13px}
  .hdin{padding:12px 14px}.logo{height:46px;padding:4px 8px;border-radius:12px}.ttl{font-size:17px}.sub{font-size:12px}.upd{display:none}
@@ -96,55 +103,55 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1FB6
    <div class="brand">
     <div class="logo"><img src="img/se-mark.png" alt="شعار السعودية للطاقة"></div>
     <div style="display:flex;flex-direction:column;gap:2px">
-     <h1 class="ttl">مغذيات الشبكة الهوائية</h1>
-     <span class="sub">شبكات 33 و 13.8 ك.ف — القصيم</span>
+     <h1 class="ttl" data-t="title">مغذيات الشبكة الهوائية</h1>
+     <span class="sub" data-t="sub">شبكات 33 و 13.8 ك.ف — القصيم</span>
     </div>
    </div>
-   <span class="upd" id="upd"></span>
+   <span class="hdr"><span class="upd" id="upd"></span><button type="button" class="lang" id="lang" aria-label="English">EN</button></span>
   </div>
   <div class="stripe"></div>
  </header>
  <main>
   <section class="card" id="cReg" aria-label="المنطقة">
-   <h2 class="h2">المنطقة</h2>
+   <h2 class="h2" data-t="region">المنطقة</h2>
    <div class="ctr"><div class="rtabs" id="regs"><span class="pill" id="pill"></span></div><div class="vt" id="vols"></div></div>
-   <div class="rmaps"><img id="map" alt=""><div class="cnt" id="cnt"></div></div>
+   <div class="rmaps" id="rmaps"><img id="map" alt=""><button type="button" class="mapv" id="mapv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span data-t="mapview">معاينة مخطط المنطقة</span></button><div class="cnt" id="cnt"></div></div>
   </section>
   <div class="row">
    <section class="card fd" id="cFd" aria-label="المغذي">
-    <h2 class="h2">المغذي</h2>
+    <h2 class="h2" data-t="feeder">المغذي</h2>
     <form id="f" autocomplete="off">
      <div class="inp">
-      <input id="q" placeholder="اكتب اسم المغذي" dir="ltr" aria-label="اسم المغذي" aria-controls="ac">
+      <input id="q" data-tp="ph" placeholder="اكتب اسم المغذي" dir="ltr" aria-label="اسم المغذي" aria-controls="ac">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA3B2" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <div class="ac" id="ac" hidden></div>
      </div>
-     <button class="go" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>سحب المغذي</button>
+     <button class="go" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span data-t="pull">سحب المغذي</span></button>
     </form>
-    <p class="note">في 13.8 ك.ف اسم المغذي يتكرر بين المحطات، اختر المحطة من القائمة.</p>
+    <p class="note" data-t="note">في 13.8 ك.ف اسم المغذي يتكرر بين المحطات، اختر المحطة من القائمة.</p>
    </section>
    <section class="card res" id="cRes" aria-label="النتيجة">
     <div class="file"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></div>
-     <div style="display:flex;flex-direction:column"><span class="fname ph" id="fn">Name.pdf</span><span class="muted" id="fm">اختر المنطقة واكتب اسم المغذي</span></div><span class="st wait" id="fs">—</span></div>
+     <div style="display:flex;flex-direction:column"><span class="fname ph" id="fn">Name.pdf</span><span class="muted" id="fm" data-t="pick">اختر المنطقة واكتب اسم المغذي</span></div><span class="st wait" id="fs">—</span></div>
     <div class="acts">
      <a class="btn pri" id="bPdf" aria-disabled="true" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span dir="ltr">PDF</span></a>
-     <button type="button" class="btn" id="bView" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>معاينة</button>
-     <a class="btn wa" id="bWa" aria-disabled="true" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>واتساب</a>
-     <a class="btn" id="bMail" aria-disabled="true" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>إيميل</a>
+     <button type="button" class="btn" id="bView" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span data-t="view">معاينة</span></button>
+     <a class="btn wa" id="bWa" aria-disabled="true" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg><span data-t="wa">واتساب</span></a>
+     <a class="btn" id="bMail" aria-disabled="true" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-t="mail">إيميل</span></a>
     </div>
     <div class="msg" id="msg" hidden></div>
    </section>
   </div>
   <section class="card" id="cNet" aria-label="ملفات الشبكة">
-   <h2 class="h2">ملفات الشبكة</h2>
+   <h2 class="h2" data-t="files">ملفات الشبكة</h2>
    <div class="regs" id="files"></div>
   </section>
  </main>
  <footer class="ft"><div><b>by : Ibrahim Othman</b><span>966 54 62 95 197</span></div></footer>
 </div>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="معاينة المخطط">
- <div class="ovh"><b id="ovt"></b><span style="display:flex;gap:8px"><a id="ovp" href="#" target="_blank" rel="noopener" dir="ltr">PDF</a><button type="button" id="ovx">إغلاق</button></span></div>
- <div class="vw" id="vw"><canvas id="cv"></canvas><div class="ld" id="ld">جاري فتح المخطط…</div><div class="zm"><button type="button" data-z="1.4" aria-label="تكبير">+</button><button type="button" data-z="0.7" aria-label="تصغير">−</button><button type="button" data-z="0" aria-label="ملء" style="font-size:15px">⤢</button></div></div>
+ <div class="ovh"><b id="ovt"></b><span style="display:flex;gap:8px"><a id="ovp" href="#" target="_blank" rel="noopener" dir="ltr">PDF</a><button type="button" id="ovx" data-t="close">إغلاق</button></span></div>
+ <div class="vw" id="vw"><canvas id="cv"></canvas><canvas id="hq"></canvas><div class="ld" id="ld">جاري فتح المخطط…</div><div class="zm"><button type="button" data-z="1.4" aria-label="تكبير">+</button><button type="button" data-z="0.7" aria-label="تصغير">−</button><button type="button" data-z="0" aria-label="ملء" style="font-size:15px">⤢</button></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -155,27 +162,47 @@ const DATA=[["بريدة","33","AF11","8860","pdf/r33/AF11%20-11-2026.pdf",""],[
 const FILES=[["بريدة", "11 - 33KV"], ["عنيزة", "11 - 33KV"], ["المذنب", "11 - 33KV"], ["القبة", "11 - 33KV"], ["بريدة", "11 - 13.8KV"], ["عنيزة", "11 - 13.8KV"], ["المذنب", "11 - 13.8KV"]];
 const MAPS={"بريدة|33":"brauda","بريدة|13.8":"buraydah138","عنيزة|33":"uniza","عنيزة|13.8":"uniza138","المذنب|33":"muzinb","المذنب|13.8":"muzinb138","القبة|33":"qaba33"};
 const REGS=["بريدة","عنيزة","المذنب","القبة"];
-let reg="بريدة",vol="33",cur=null;
+let reg="بريدة",vol="33",cur=null,LANG="ar";
+try{if(localStorage.getItem("lang")==="en")LANG="en";}catch(_){}
+const RN={"بريدة":"Buraydah","عنيزة":"Unaizah","المذنب":"Al-Mithnab","القبة":"Al-Qubbah"};
+const TX={ar:{title:"مغذيات الشبكة الهوائية",sub:"شبكات 33 و 13.8 ك.ف — القصيم",region:"المنطقة",mapview:"معاينة مخطط المنطقة",feeder:"المغذي",ph:"اكتب اسم المغذي",pull:"سحب المغذي",
+ note:"في 13.8 ك.ف اسم المغذي يتكرر بين المحطات، اختر المحطة من القائمة.",pick:"اختر المنطقة واكتب اسم المغذي",view:"معاينة",wa:"واتساب",mail:"إيميل",files:"ملفات الشبكة",close:"إغلاق",
+ upd:"تحديث",kv:"ك.ف",avail:n=>`<b>${n[0]}</b> مغذي متوفر من ${n[1]}`,st:"محطة",na:"غير متوفر",nf:"غير موجود",naNow:"غير متوفر حالياً",ok:"متوفر",
+ notFound:(r,v)=>"ما لقينا مغذي بهالاسم في "+r+" "+v+" ك.ف",noNet:"هذا المغذي ما له شبكة في الملف، أو ما نجح في الفحص، فما يطلع له مخطط.",
+ dup:"الاسم موجود في أكثر من محطة. اختر المحطة من القائمة.",share:"مخطط المغذي",opening:"جاري فتح المخطط…",fail:"ما قدرنا نفتح المخطط هنا. افتحه من زر PDF.",mapT:(r,v)=>"مخطط شبكة "+r+" "+v+" ك.ف",lang:"EN",langL:"English"},
+ en:{title:"Overhead Network Feeders",sub:"33 & 13.8 kV networks — Qassim",region:"Region",mapview:"View region map",feeder:"Feeder",ph:"Type the feeder name",pull:"Get feeder",
+ note:"In 13.8 kV a feeder name repeats between stations, pick the station from the list.",pick:"Pick the region and type the feeder name",view:"Preview",wa:"WhatsApp",mail:"Email",files:"Network files",close:"Close",
+ upd:"Updated",kv:"kV",avail:n=>`<b>${n[0]}</b> of ${n[1]} feeders available`,st:"Station",na:"not available",nf:"Not found",naNow:"Not available",ok:"Available",
+ notFound:(r,v)=>"No feeder with this name in "+r+" "+v+" kV",noNet:"This feeder has no network in the file, or it did not pass the check, so it has no drawing.",
+ dup:"This name is in more than one station. Pick the station from the list.",share:"Feeder drawing",opening:"Opening the drawing…",fail:"Could not open the drawing here. Open it with the PDF button.",mapT:(r,v)=>r+" "+v+" kV network",lang:"ع",langL:"العربية"}};
+const T=k=>TX[LANG][k];
+const RG=r=>LANG==="en"?(RN[r]||r):r;
+function setLang(){
+  document.documentElement.lang=LANG;document.documentElement.dir=LANG==="en"?"ltr":"rtl";document.title=T("title");
+  document.querySelectorAll("[data-t]").forEach(x=>{x.textContent=T(x.dataset.t);});
+  $("#q").placeholder=T("ph");$("#q").setAttribute("aria-label",T("ph"));
+  const lb=$("#lang");lb.textContent=T("lang");lb.setAttribute("aria-label",T("langL"));lb.lang=LANG==="en"?"ar":"en";
+  $("#upd").innerHTML=T("upd")+" <span dir=\"ltr\">"+esc(MONTH)+"</span>";
+  $("#files").innerHTML=FILES.map(f=>`<div class="reg"><div class="rico">${ico}</div><div><b>${esc(RG(f[0]))}</b><span class="muted">${esc(f[1])}</span></div></div>`).join("");
+}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s).toUpperCase().replace(/[\s\-_]/g,"");
 const G=window.gsap, RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-$("#upd").innerHTML="تحديث <span dir=\"ltr\">"+esc(MONTH)+"</span>";
 const ico='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg>';
-$("#files").innerHTML=FILES.map(f=>`<div class="reg"><div class="rico">${ico}</div><div><b>${esc(f[0])}</b><span class="muted">${esc(f[1])}</span></div></div>`).join("");
 const hasV=(r,v)=>DATA.some(d=>d[0]===r&&d[1]===v);
 function pill(anim){const b=$("#regs .rt.on"),p=$("#pill");if(!b)return;const L=b.offsetLeft,W=b.offsetWidth;if(G&&anim&&!RM)G.to(p,{left:L,width:W,duration:.35,ease:"power3.out"});else{p.style.left=L+"px";p.style.width=W+"px";}}
 function draw(anim){
   if(!hasV(reg,vol)) vol=hasV(reg,"33")?"33":"13.8";
   const rb=$("#regs");rb.querySelectorAll(".rt").forEach(x=>x.remove());
-  rb.insertAdjacentHTML("beforeend",REGS.map(r=>`<button type="button" class="rt${r===reg?" on":""}" data-r="${esc(r)}" aria-pressed="${r===reg}">${esc(r)}</button>`).join(""));
+  rb.insertAdjacentHTML("beforeend",REGS.map(r=>`<button type="button" class="rt${r===reg?" on":""}" data-r="${esc(r)}" aria-pressed="${r===reg}">${esc(RG(r))}</button>`).join(""));
   pill(anim);
   $("#vols").innerHTML=["33","13.8"].map(v=>`<button type="button" class="vl${v===vol?" on":""}" data-v="${v}" aria-pressed="${v===vol}" ${hasV(reg,v)?"":"disabled"}>${v} KV</button>`).join("");
   const n=DATA.filter(d=>d[0]===reg&&d[1]===vol),ok=n.filter(d=>d[4]).length;
-  $("#cnt").innerHTML=`<b>${ok}</b> مغذي متوفر من ${n.length}`;
+  $("#cnt").innerHTML=T("avail")([ok,n.length]);
   if(G&&anim&&!RM)G.fromTo("#cnt",{y:8,opacity:0},{y:0,opacity:1,duration:.4,ease:"power2.out"});
   const m=$("#map"),src="img/"+MAPS[reg+"|"+vol]+".jpg";
-  if(m.getAttribute("src")!==src){m.alt="مخطط شبكة "+reg+" "+vol+" ك.ف";if(G&&!RM&&m.getAttribute("src")){G.to(m,{opacity:0,duration:.15,onComplete:()=>{m.src=src;G.fromTo(m,{opacity:0,scale:1.03},{opacity:1,scale:1,duration:.45,ease:"power2.out"});}});}else m.src=src;}
+  if(m.getAttribute("src")!==src){m.alt=T("mapT")(RG(reg),vol);if(G&&!RM&&m.getAttribute("src")){G.to(m,{opacity:0,duration:.15,onComplete:()=>{m.src=src;G.fromTo(m,{opacity:0,scale:1.03},{opacity:1,scale:1,duration:.45,ease:"power2.out"});}});}else m.src=src;}
 }
 window.addEventListener("resize",()=>pill(false));
 $("#regs").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;reg=b.dataset.r;draw(true);acHide();});
@@ -186,7 +213,7 @@ function acShow(){
   const n=norm(q.value); if(!n){acHide();return;}
   const m=DATA.filter(d=>d[0]===reg&&d[1]===vol&&norm(d[2]).startsWith(n)).sort((a,b)=>a[2].length-b[2].length||a[2].localeCompare(b[2])||a[3].localeCompare(b[3])).slice(0,40);
   if(!m.length){acHide();return;}
-  ac.innerHTML=m.map((d,i)=>`<button type="button" data-k="${i}"><b>${esc(d[2])}${d[1]==="13.8"?" ("+esc(d[3])+")":""}</b><span>محطة ${esc(d[3])}${d[5]?" "+esc(d[5]):""}${d[4]?"":" · غير متوفر"}</span></button>`).join("");
+  ac.innerHTML=m.map((d,i)=>`<button type="button" data-k="${i}"><b>${esc(d[2])}${d[1]==="13.8"?" ("+esc(d[3])+")":""}</b><span>${T("st")} ${esc(d[3])}${d[5]?" "+esc(d[5]):""}${d[4]?"":" · "+T("na")}</span></button>`).join("");
   ac._m=m; ac.hidden=false;
   if(G&&!RM)G.from(ac.children,{opacity:0,x:-6,duration:.2,stagger:.015});
 }
@@ -194,50 +221,65 @@ q.addEventListener("input",acShow);q.addEventListener("focus",acShow);
 document.addEventListener("click",e=>{if(!e.target.closest(".inp"))acHide();});
 ac.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const d=ac._m[+b.dataset.k];q.value=d[2];acHide();show(d);});
 $("#f").addEventListener("submit",e=>{e.preventDefault();const n=norm(q.value);if(!n)return;const m=DATA.filter(d=>d[0]===reg&&d[1]===vol&&norm(d[2])===n);acHide();
-  if(m.length>1){acShow();msg("الاسم موجود في أكثر من محطة. اختر المحطة من القائمة.");return;}
+  if(m.length>1){acShow();msg(T("dup"));return;}
   show(m[0]||null,q.value);});
 function msg(t){const m=$("#msg");if(!t){m.hidden=true;return;}m.textContent=t;m.hidden=false;}
 function setBtn(id,on){$(id).setAttribute("aria-disabled",on?"false":"true");}
 function show(d,raw){
-  cur=null;
+  cur=null;LAST=[d,raw];
   const fn=$("#fn"),fm=$("#fm"),fs=$("#fs");
   ["#bPdf","#bView","#bWa","#bMail"].forEach(i=>setBtn(i,false));msg("");
-  if(!d){fn.textContent=String(raw||"").toUpperCase()+".pdf";fn.className="fname ph";fm.textContent="ما لقينا مغذي بهالاسم في "+reg+" "+vol+" ك.ف";fs.className="st no";fs.textContent="غير موجود";anim();return;}
-  fm.textContent=d[0]+" · "+d[1]+" ك.ف · محطة "+d[3]+(d[5]?" "+d[5]:"");
-  if(!d[4]){fn.textContent=d[2]+(d[1]==="13.8"?"_"+d[3]:"")+" -"+MONTH+".pdf";fn.className="fname";fs.className="st no";fs.textContent="غير متوفر حالياً";msg("هذا المغذي ما له شبكة في الملف، أو ما نجح في الفحص، فما يطلع له مخطط.");anim();return;}
+  if(!d){fn.textContent=String(raw||"").toUpperCase()+".pdf";fn.className="fname ph";fm.textContent=T("notFound")(RG(reg),vol);fs.className="st no";fs.textContent=T("nf");anim();return;}
+  fm.textContent=RG(d[0])+" · "+d[1]+" "+T("kv")+" · "+T("st")+" "+d[3]+(d[5]?" "+d[5]:"");
+  if(!d[4]){fn.textContent=d[2]+(d[1]==="13.8"?"_"+d[3]:"")+" -"+MONTH+".pdf";fn.className="fname";fs.className="st no";fs.textContent=T("naNow");msg(T("noNet"));anim();return;}
   const url=d[4],name=decodeURIComponent(url.split("/").pop());
-  fn.textContent=name;fn.className="fname";fs.className="st ok";fs.textContent="متوفر";
+  fn.textContent=name;fn.className="fname";fs.className="st ok";fs.textContent=T("ok");
   const abs=new URL(url,location.href).href;
   $("#bPdf").href=url;$("#bPdf").setAttribute("download",name);
-  const txt=encodeURIComponent("مخطط المغذي "+d[2]+" — محطة "+d[3]+" ("+d[0]+" "+d[1]+" ك.ف)\n"+abs);
-  $("#bWa").href="https://wa.me/?text="+txt;$("#bMail").href="mailto:?subject="+encodeURIComponent("مخطط المغذي "+d[2])+"&body="+txt;
+  const txt=encodeURIComponent(T("share")+" "+d[2]+" — "+T("st")+" "+d[3]+" ("+RG(d[0])+" "+d[1]+" "+T("kv")+")\n"+abs);
+  $("#bWa").href="https://wa.me/?text="+txt;$("#bMail").href="mailto:?subject="+encodeURIComponent(T("share")+" "+d[2])+"&body="+txt;
   ["#bPdf","#bView","#bWa","#bMail"].forEach(i=>setBtn(i,true));
   cur={url,name};anim();
 }
 function anim(){if(G&&!RM){G.fromTo("#cRes",{y:10,opacity:.4},{y:0,opacity:1,duration:.4,ease:"power2.out"});G.fromTo(".acts .btn",{y:6,opacity:0},{y:0,opacity:1,duration:.3,stagger:.05,delay:.1});}}
 // viewer: the PDF itself drawn in the page (pdf.js)
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-const ov=$("#ov"),vw=$("#vw"),cv=$("#cv");let s=1,x=0,y=0,fit=1,CW=0,CH=0,job=0;const pts=new Map();let last=null,d0=0,s0=1;
-const apply=()=>{cv.style.transform=`translate(${x}px,${y}px) scale(${s})`;};
+const ov=$("#ov"),vw=$("#vw"),cv=$("#cv"),hq=$("#hq");let s=1,x=0,y=0,fit=1,CW=0,CH=0,job=0,PG=null,K=1,hjob=0,htask=null,htm=0;const pts=new Map();let last=null,d0=0,s0=1;
+const apply=()=>{cv.style.transform=`translate(${x}px,${y}px) scale(${s})`;hq.style.visibility="hidden";if(htask){try{htask.cancel();}catch(_){}htask=null;}clearTimeout(htm);htm=setTimeout(sharp,160);};
+// when zoomed in, draw only the visible part again at full sharpness (the PDF stays vector)
+async function sharp(){
+  if(!PG||ov.hidden)return;const dpr=Math.min(window.devicePixelRatio||1,2);if(s*dpr<=1.05)return;
+  const W=vw.clientWidth,H=vw.clientHeight,my=++hjob;
+  const tmp=document.createElement("canvas");tmp.width=Math.round(W*dpr);tmp.height=Math.round(H*dpr);
+  const c=tmp.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,tmp.width,tmp.height);
+  const vp=PG.getViewport({scale:K*s*dpr,offsetX:x*dpr,offsetY:y*dpr});
+  htask=PG.render({canvasContext:c,viewport:vp});
+  try{await htask.promise;}catch(_){return;}
+  if(my!==hjob)return;htask=null;
+  hq.width=tmp.width;hq.height=tmp.height;hq.getContext("2d").drawImage(tmp,0,0);hq.style.visibility="visible";
+}
 const reset=()=>{if(!CW)return;const W=vw.clientWidth,H=vw.clientHeight;fit=Math.min(W/CW,H/CH);s=fit;x=(W-CW*s)/2;y=(H-CH*s)/2;apply();};
-const zoomAt=(f,cx,cy)=>{const ns=Math.min(Math.max(s*f,fit*.8),fit*16);x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;apply();};
+const zoomAt=(f,cx,cy)=>{const ns=Math.min(Math.max(s*f,fit*.8),fit*80);x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;apply();};
 new ResizeObserver(reset).observe(vw);
 async function render(url){
-  const my=++job;$("#ld").hidden=false;cv.style.visibility="hidden";
+  const my=++job;PG=null;$("#ld").textContent=T("opening");$("#ld").hidden=false;cv.style.visibility="hidden";hq.style.visibility="hidden";
   try{
     const pdf=await pdfjsLib.getDocument({url,disableFontFace:true}).promise;const pg=await pdf.getPage(1);
     const v0=pg.getViewport({scale:1});const k=Math.min(3800/Math.max(v0.width,v0.height),(innerWidth<700?2.6:4));
     const vp=pg.getViewport({scale:k});cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);CW=cv.width;CH=cv.height;
     const ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,CW,CH);
     await pg.render({canvasContext:ctx,viewport:vp}).promise;
-    if(my!==job)return;reset();cv.style.visibility="visible";$("#ld").hidden=true;
+    if(my!==job)return;PG=pg;K=k;reset();cv.style.visibility="visible";$("#ld").hidden=true;
     if(G&&!RM)G.from(cv,{opacity:0,duration:.35});
-  }catch(err){$("#ld").textContent="ما قدرنا نفتح المخطط هنا. افتحه من زر PDF.";}
+  }catch(err){if(my===job)$("#ld").textContent=T("fail");}
 }
-$("#bView").addEventListener("click",()=>{if(!cur)return;$("#ovt").textContent=cur.name;$("#ovp").href=cur.url;ov.hidden=false;$("#ld").textContent="جاري فتح المخطط…";
-  if(cv.dataset.u!==cur.url){cv.dataset.u=cur.url;render(cur.url);}else reset();
-  if(G&&!RM)G.from(vw,{scale:.96,opacity:0,duration:.3});$("#ovx").focus();});
-const close=()=>{ov.hidden=true;$("#bView").focus();};
+function openView(url,name){$("#ovt").textContent=name;$("#ovp").href=url;ov.hidden=false;
+  if(cv.dataset.u!==url){cv.dataset.u=url;render(url);}else reset();
+  if(G&&!RM)G.from(vw,{scale:.96,opacity:0,duration:.3});$("#ovx").focus();}
+$("#bView").addEventListener("click",()=>{if(cur)openView(cur.url,cur.name);});
+const mapOpen=()=>{const code=MAPS[reg+"|"+vol];if(code)openView("maps/"+code+".pdf",RG(reg)+" "+vol+" kV");};
+$("#rmaps").addEventListener("click",mapOpen);
+const close=()=>{ov.hidden=true;hq.style.visibility="hidden";};
 $("#ovx").addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)close();});
 vw.addEventListener("wheel",e=>{e.preventDefault();const r=vw.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top);},{passive:false});
 vw.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;vw.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];if(pts.size===2){const p=[...pts.values()];d0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);s0=s;}});
@@ -247,6 +289,10 @@ vw.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.
 const up=e=>{pts.delete(e.pointerId);last=pts.size===1?[...pts.values()][0]:null;};
 vw.addEventListener("pointerup",up);vw.addEventListener("pointercancel",up);
 vw.querySelector(".zm").addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(!b)return;const z=+b.dataset.z;if(!z){reset();return;}zoomAt(z,vw.clientWidth/2,vw.clientHeight/2);});
+let LAST=null;
+$("#lang").addEventListener("click",()=>{LANG=LANG==="en"?"ar":"en";try{localStorage.setItem("lang",LANG);}catch(_){}setLang();draw(false);if(LAST)show(LAST[0],LAST[1]);
+  if(G&&!RM)G.fromTo("main .card",{opacity:.3,y:6},{opacity:1,y:0,duration:.35,stagger:.05});});
+setLang();
 draw(false);
 if(G&&!RM){
   G.from(".hdin>*",{y:-14,opacity:0,duration:.5,stagger:.1,ease:"power2.out"});
