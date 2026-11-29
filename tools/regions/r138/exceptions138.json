@@ -1,0 +1,2 @@
+{"cut":[{"a":"A628B","b":"ED4D4","why":"S1505 (8842) ref: RMU 83553 not connected to S3405 line"},{"a":"ABB20","b":"ED4D4","why":"same: riser of 83553 crosses S3405 line"}],
+"joinxy":[{"xy":[718.1,-44.316,718.1,-44.458],"why":"7851 WTP customer station switch conducts"},{"xy":[719.189,-44.316,719.192,-44.458],"why":"same, WTP2 switch"}]}

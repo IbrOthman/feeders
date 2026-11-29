@@ -1,0 +1,30 @@
+{
+"cut": [
+{
+"a": "22097",
+"b": "21F8C",
+"why": "RMU SMRT 64538: yellow dot on the UZ3 port; UZ3 ends here, UZ13 continues from it"
+},
+{
+"a": "2371E",
+"b": "21948",
+"why": "28-11 file: new red box around transformer 69034 (CN) touches the hop arc of the 53-1A line; a hop never connects (UZW6/UZW9 apart)"
+},
+{
+"a": "1EC34",
+"b": "2328A",
+"why": "UZ8: SCECO bus block (*U137) is one symbol; the yellow dot on its UZ1 port opens it: the UZ1 box beyond the dot is not UZ8"
+}
+],
+"conduct_box": [
+{
+"box": [
+-35.3,
+30.8,
+-32.7,
+32.9
+],
+"why": "UZ8: SCECO water-treatment customer station (station colour) is part of UZ8; it stops at the yellow dot on the UZ1 port of SMRT 63549"
+}
+]
+}

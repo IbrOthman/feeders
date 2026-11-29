@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مغذيات الشبكة الهوائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F5FA}
+*{box-sizing:border-box;min-width:0}
+.pg{font-family:'Tajawal',system-ui,sans-serif;color:#16181D;background:#F2F5FA;min-height:100vh}
+.hd{background:linear-gradient(270deg,#1340B8 0%,#1A62D8 55%,#1784C9 100%);color:#fff;position:sticky;top:0;z-index:5}
+.hdin{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{height:60px;flex:none;border-radius:14px;background:#fff;padding:6px 12px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,20,80,.25)}
+.logo img{height:100%;width:auto;display:block}
+.ttl{font-size:22px;font-weight:800;line-height:1.25;color:#fff;margin:0}
+.sub{font-size:14px;font-weight:700;color:#fff}
+.upd{font-size:12px;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:4px 10px;flex:none}
+.stripe{height:4px;background:linear-gradient(90deg,#1FB6E8,#1FD69A)}
+main{max-width:1180px;margin:0 auto;padding:22px 24px 40px;display:flex;flex-direction:column;gap:20px}
+.card{background:#fff;border:1px solid #E2E8F2;border-radius:16px;box-shadow:0 1px 2px rgba(16,40,90,.06),0 6px 18px rgba(16,40,90,.05);padding:20px;position:relative}
+.h2{margin:0;font-size:18px;font-weight:800;color:#1340B8;padding-inline-start:10px;border-inline-start:4px solid #1FB6E8;line-height:1.3}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.ctr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.rtabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:linear-gradient(90deg,#1340B8,#1A62D8);position:relative}
+.rt{font-family:inherit;border:0;cursor:pointer;white-space:nowrap;padding:7px 18px;border-radius:999px;font-size:15px;font-weight:700;color:#fff;background:transparent;min-height:40px;position:relative;z-index:1;transition:color .2s}
+.rt.on{color:#1340B8}
+.pill{position:absolute;top:4px;bottom:4px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(16,40,90,.15);z-index:0}
+.vt{display:flex;gap:2px;padding:3px;border-radius:999px;background:#EEF2F8;border:1px solid #DCE4F0}
+.vl{font-family:inherit;border:0;background:transparent;cursor:pointer;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800;color:#5B6270;min-height:34px;direction:ltr}
+.vl.on{background:linear-gradient(90deg,#1340B8,#1A62D8);color:#fff}
+.vl:disabled{opacity:.35;cursor:not-allowed}
+.rmaps{margin-top:14px;border:1px solid #E2E8F2;border-radius:12px;background:#fff;aspect-ratio:44/34;max-height:520px;width:100%;overflow:hidden;position:relative}
+.rmaps img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
+.cnt{position:absolute;bottom:10px;left:10px;background:rgba(19,64,184,.92);color:#fff;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700}
+.cnt b{font-size:18px;font-weight:800;margin-inline-end:4px}
+.fd{flex:1 1 300px}
+.inp{position:relative;margin-top:14px}
+.inp input{font-family:inherit;width:100%;font-size:18px;font-weight:700;padding:11px 14px 11px 40px;border:1.5px solid #C9D4E6;border-radius:12px;color:#16181D;background:#fff;text-align:left;outline:none;text-transform:uppercase}
+.inp input::placeholder{font-weight:300;color:#9AA3B2;text-transform:none}
+.inp input:focus{border-color:#1A62D8;box-shadow:0 0 0 4px rgba(26,98,216,.12)}
+.inp svg{position:absolute;left:13px;top:50%;transform:translateY(-50%)}
+.ac{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid #E2E8F2;border-radius:12px;box-shadow:0 10px 24px rgba(16,40,90,.14);padding:6px;z-index:3;max-height:280px;overflow:auto}
+.ac[hidden]{display:none}
+.ac button{font-family:inherit;width:100%;display:flex;justify-content:space-between;gap:10px;padding:10px;border:0;background:transparent;border-radius:8px;font-size:14px;cursor:pointer;min-height:44px;align-items:center}
+.ac button:hover,.ac button:focus{background:#F2F6FD;outline:none}
+.ac b{color:#1340B8;direction:ltr}
+.ac span{color:#5B6270;font-size:12px}
+.go{margin-top:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:16px;font-weight:800;padding:13px;border-radius:12px;border:none;background:linear-gradient(90deg,#1340B8,#1A62D8);color:#fff;min-height:50px;cursor:pointer}
+.note{font-size:12px;color:#5B6270;margin:10px 0 0}
+.res{flex:999 1 420px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.file{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#F5F8FD;border:1px solid #E8EEF7}
+.ficon{width:42px;height:42px;flex:none;border-radius:10px;background:linear-gradient(135deg,#1340B8,#1784C9);display:flex;align-items:center;justify-content:center}
+.fname{font-size:20px;font-weight:800;color:#16181D;direction:ltr;text-align:right}
+.fname.ph{color:#9AA3B2;font-weight:300}
+.muted{font-size:13px;color:#5B6270}
+.st{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;margin-inline-start:auto;flex:none}
+.st.ok{background:#E2F6F0;color:#0B7356}.st.no{background:#FDE7EC;color:#C8003F}.st.wait{background:#EEF2F8;color:#5B6270}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.btn{font-family:inherit;text-decoration:none;font-size:13px;font-weight:700;padding:8px 4px;border-radius:12px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1.5px solid #D5DEEC;color:#1340B8;background:#F7FAFE;text-align:center;cursor:pointer}
+.btn.pri{background:linear-gradient(90deg,#1340B8,#1A62D8);color:#fff;border:none}
+.btn.wa{border-color:#1FB57A;color:#0B7356}
+.btn[aria-disabled=true]{opacity:.4;cursor:not-allowed;pointer-events:none}
+.msg{font-size:14px;color:#5B6270;background:#F5F8FD;border-radius:10px;padding:10px 12px}
+.regs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.reg{border:1px solid #E2E8F2;border-radius:10px;padding:6px 10px 6px 6px;display:flex;align-items:center;gap:8px;background:#F9FBFE}
+.rico{width:28px;height:28px;border-radius:8px;flex:none;background:linear-gradient(135deg,#1340B8,#1784C9);display:flex;align-items:center;justify-content:center}
+.reg b{font-size:14px;line-height:1.1;display:block}.reg .muted{font-size:11px;direction:ltr;display:block;text-align:right}
+.ft{max-width:1180px;margin:0 auto;padding:0 24px 28px}.ft div{direction:ltr;text-align:left;display:flex;flex-direction:column;gap:2px;font-size:13px;color:#5B6270;border-top:1px solid #DCE4F0;padding-top:12px}.ft b{color:#1340B8}
+.ov{position:fixed;inset:0;background:rgba(10,20,45,.85);z-index:20;display:flex;flex-direction:column}
+.ov[hidden]{display:none}
+.ovh{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;color:#fff;gap:10px}
+.ovh b{direction:ltr;font-size:18px}
+.ovh button,.ovh a{font-family:inherit;background:#fff;color:#1340B8;border:0;border-radius:10px;min-height:40px;padding:0 14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}
+.vw{position:relative;flex:1;background:#fff;margin:0 10px 10px;border-radius:12px;overflow:hidden;touch-action:none;cursor:grab}
+.vw canvas{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none}
+.ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1340B8;font-size:15px}
+.ld[hidden]{display:none}
+.zm{position:absolute;bottom:12px;left:12px;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;border:1px solid #E2E8F2;background:#fff}
+.zm button{font-family:inherit;width:44px;height:44px;border:0;border-top:1px solid #E2E8F2;background:#fff;font-size:20px;color:#1340B8;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1FB6E8;outline-offset:2px}
+@media (max-width:640px){
+ .rt{padding:5px 10px;font-size:13px}
+ .hdin{padding:12px 14px}.logo{height:46px;padding:4px 8px;border-radius:12px}.ttl{font-size:17px}.sub{font-size:12px}.upd{display:none}
+ main{padding:14px 12px 28px;gap:14px}.card{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="pg">
+ <header class="hd">
+  <div class="hdin">
+   <div class="brand">
+    <div class="logo"><img src="img/se-mark.png" alt="شعار السعودية للطاقة"></div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+     <h1 class="ttl">مغذيات الشبكة الهوائية</h1>
+     <span class="sub">شبكات 33 و 13.8 ك.ف — القصيم</span>
+    </div>
+   </div>
+   <span class="upd" id="upd"></span>
+  </div>
+  <div class="stripe"></div>
+ </header>
+ <main>
+  <section class="card" id="cReg" aria-label="المنطقة">
+   <h2 class="h2">المنطقة</h2>
+   <div class="ctr"><div class="rtabs" id="regs"><span class="pill" id="pill"></span></div><div class="vt" id="vols"></div></div>
+   <div class="rmaps"><img id="map" alt=""><div class="cnt" id="cnt"></div></div>
+  </section>
+  <div class="row">
+   <section class="card fd" id="cFd" aria-label="المغذي">
+    <h2 class="h2">المغذي</h2>
+    <form id="f" autocomplete="off">
+     <div class="inp">
+      <input id="q" placeholder="اكتب اسم المغذي" dir="ltr" aria-label="اسم المغذي" aria-controls="ac">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA3B2" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <div class="ac" id="ac" hidden></div>
+     </div>
+     <button class="go" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>سحب المغذي</button>
+    </form>
+    <p class="note">في 13.8 ك.ف اسم المغذي يتكرر بين المحطات، اختر المحطة من القائمة.</p>
+   </section>
+   <section class="card res" id="cRes" aria-label="النتيجة">
+    <div class="file"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></div>
+     <div style="display:flex;flex-direction:column"><span class="fname ph" id="fn">Name.pdf</span><span class="muted" id="fm">اختر المنطقة واكتب اسم المغذي</span></div><span class="st wait" id="fs">—</span></div>
+    <div class="acts">
+     <a class="btn pri" id="bPdf" aria-disabled="true" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span dir="ltr">PDF</span></a>
+     <button type="button" class="btn" id="bView" aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>معاينة</button>
+     <a class="btn wa" id="bWa" aria-disabled="true" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>واتساب</a>
+     <a class="btn" id="bMail" aria-disabled="true" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>إيميل</a>
+    </div>
+    <div class="msg" id="msg" hidden></div>
+   </section>
+  </div>
+  <section class="card" id="cNet" aria-label="ملفات الشبكة">
+   <h2 class="h2">ملفات الشبكة</h2>
+   <div class="regs" id="files"></div>
+  </section>
+ </main>
+ <footer class="ft"><div><b>by : Ibrahim Othman</b><span>966 54 62 95 197</span></div></footer>
+</div>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="معاينة المخطط">
+ <div class="ovh"><b id="ovt"></b><span style="display:flex;gap:8px"><a id="ovp" href="#" target="_blank" rel="noopener" dir="ltr">PDF</a><button type="button" id="ovx">إغلاق</button></span></div>
+ <div class="vw" id="vw"><canvas id="cv"></canvas><div class="ld" id="ld">جاري فتح المخطط…</div><div class="zm"><button type="button" data-z="1.4" aria-label="تكبير">+</button><button type="button" data-z="0.7" aria-label="تصغير">−</button><button type="button" data-z="0" aria-label="ملء" style="font-size:15px">⤢</button></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+{
+/*DATA*/
+const MAPS={"بريدة|33":"brauda","بريدة|13.8":"buraydah138","عنيزة|33":"uniza","عنيزة|13.8":"uniza138","المذنب|33":"muzinb","المذنب|13.8":"muzinb138","القبة|33":"qaba33"};
+const REGS=["بريدة","عنيزة","المذنب","القبة"];
+let reg="بريدة",vol="33",cur=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).toUpperCase().replace(/[\s\-_]/g,"");
+const G=window.gsap, RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#upd").innerHTML="تحديث <span dir=\"ltr\">"+esc(MONTH)+"</span>";
+const ico='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg>';
+$("#files").innerHTML=FILES.map(f=>`<div class="reg"><div class="rico">${ico}</div><div><b>${esc(f[0])}</b><span class="muted">${esc(f[1])}</span></div></div>`).join("");
+const hasV=(r,v)=>DATA.some(d=>d[0]===r&&d[1]===v);
+function pill(anim){const b=$("#regs .rt.on"),p=$("#pill");if(!b)return;const L=b.offsetLeft,W=b.offsetWidth;if(G&&anim&&!RM)G.to(p,{left:L,width:W,duration:.35,ease:"power3.out"});else{p.style.left=L+"px";p.style.width=W+"px";}}
+function draw(anim){
+  if(!hasV(reg,vol)) vol=hasV(reg,"33")?"33":"13.8";
+  const rb=$("#regs");rb.querySelectorAll(".rt").forEach(x=>x.remove());
+  rb.insertAdjacentHTML("beforeend",REGS.map(r=>`<button type="button" class="rt${r===reg?" on":""}" data-r="${esc(r)}" aria-pressed="${r===reg}">${esc(r)}</button>`).join(""));
+  pill(anim);
+  $("#vols").innerHTML=["33","13.8"].map(v=>`<button type="button" class="vl${v===vol?" on":""}" data-v="${v}" aria-pressed="${v===vol}" ${hasV(reg,v)?"":"disabled"}>${v} KV</button>`).join("");
+  const n=DATA.filter(d=>d[0]===reg&&d[1]===vol),ok=n.filter(d=>d[4]).length;
+  $("#cnt").innerHTML=`<b>${ok}</b> مغذي متوفر من ${n.length}`;
+  if(G&&anim&&!RM)G.fromTo("#cnt",{y:8,opacity:0},{y:0,opacity:1,duration:.4,ease:"power2.out"});
+  const m=$("#map"),src="img/"+MAPS[reg+"|"+vol]+".jpg";
+  if(m.getAttribute("src")!==src){m.alt="مخطط شبكة "+reg+" "+vol+" ك.ف";if(G&&!RM&&m.getAttribute("src")){G.to(m,{opacity:0,duration:.15,onComplete:()=>{m.src=src;G.fromTo(m,{opacity:0,scale:1.03},{opacity:1,scale:1,duration:.45,ease:"power2.out"});}});}else m.src=src;}
+}
+window.addEventListener("resize",()=>pill(false));
+$("#regs").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;reg=b.dataset.r;draw(true);acHide();});
+$("#vols").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b||b.disabled)return;vol=b.dataset.v;draw(true);acHide();});
+const q=$("#q"),ac=$("#ac");
+function acHide(){ac.hidden=true;}
+function acShow(){
+  const n=norm(q.value); if(!n){acHide();return;}
+  const m=DATA.filter(d=>d[0]===reg&&d[1]===vol&&norm(d[2]).startsWith(n)).sort((a,b)=>a[2].length-b[2].length||a[2].localeCompare(b[2])||a[3].localeCompare(b[3])).slice(0,40);
+  if(!m.length){acHide();return;}
+  ac.innerHTML=m.map((d,i)=>`<button type="button" data-k="${i}"><b>${esc(d[2])}${d[1]==="13.8"?" ("+esc(d[3])+")":""}</b><span>محطة ${esc(d[3])}${d[5]?" "+esc(d[5]):""}${d[4]?"":" · غير متوفر"}</span></button>`).join("");
+  ac._m=m; ac.hidden=false;
+  if(G&&!RM)G.from(ac.children,{opacity:0,x:-6,duration:.2,stagger:.015});
+}
+q.addEventListener("input",acShow);q.addEventListener("focus",acShow);
+document.addEventListener("click",e=>{if(!e.target.closest(".inp"))acHide();});
+ac.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const d=ac._m[+b.dataset.k];q.value=d[2];acHide();show(d);});
+$("#f").addEventListener("submit",e=>{e.preventDefault();const n=norm(q.value);if(!n)return;const m=DATA.filter(d=>d[0]===reg&&d[1]===vol&&norm(d[2])===n);acHide();
+  if(m.length>1){acShow();msg("الاسم موجود في أكثر من محطة. اختر المحطة من القائمة.");return;}
+  show(m[0]||null,q.value);});
+function msg(t){const m=$("#msg");if(!t){m.hidden=true;return;}m.textContent=t;m.hidden=false;}
+function setBtn(id,on){$(id).setAttribute("aria-disabled",on?"false":"true");}
+function show(d,raw){
+  cur=null;
+  const fn=$("#fn"),fm=$("#fm"),fs=$("#fs");
+  ["#bPdf","#bView","#bWa","#bMail"].forEach(i=>setBtn(i,false));msg("");
+  if(!d){fn.textContent=String(raw||"").toUpperCase()+".pdf";fn.className="fname ph";fm.textContent="ما لقينا مغذي بهالاسم في "+reg+" "+vol+" ك.ف";fs.className="st no";fs.textContent="غير موجود";anim();return;}
+  fm.textContent=d[0]+" · "+d[1]+" ك.ف · محطة "+d[3]+(d[5]?" "+d[5]:"");
+  if(!d[4]){fn.textContent=d[2]+(d[1]==="13.8"?"_"+d[3]:"")+" -"+MONTH+".pdf";fn.className="fname";fs.className="st no";fs.textContent="غير متوفر حالياً";msg("هذا المغذي ما له شبكة في الملف، أو ما نجح في الفحص، فما يطلع له مخطط.");anim();return;}
+  const url=d[4],name=decodeURIComponent(url.split("/").pop());
+  fn.textContent=name;fn.className="fname";fs.className="st ok";fs.textContent="متوفر";
+  const abs=new URL(url,location.href).href;
+  $("#bPdf").href=url;$("#bPdf").setAttribute("download",name);
+  const txt=encodeURIComponent("مخطط المغذي "+d[2]+" — محطة "+d[3]+" ("+d[0]+" "+d[1]+" ك.ف)\n"+abs);
+  $("#bWa").href="https://wa.me/?text="+txt;$("#bMail").href="mailto:?subject="+encodeURIComponent("مخطط المغذي "+d[2])+"&body="+txt;
+  ["#bPdf","#bView","#bWa","#bMail"].forEach(i=>setBtn(i,true));
+  cur={url,name};anim();
+}
+function anim(){if(G&&!RM){G.fromTo("#cRes",{y:10,opacity:.4},{y:0,opacity:1,duration:.4,ease:"power2.out"});G.fromTo(".acts .btn",{y:6,opacity:0},{y:0,opacity:1,duration:.3,stagger:.05,delay:.1});}}
+// viewer: the PDF itself drawn in the page (pdf.js)
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const ov=$("#ov"),vw=$("#vw"),cv=$("#cv");let s=1,x=0,y=0,fit=1,CW=0,CH=0,job=0;const pts=new Map();let last=null,d0=0,s0=1;
+const apply=()=>{cv.style.transform=`translate(${x}px,${y}px) scale(${s})`;};
+const reset=()=>{if(!CW)return;const W=vw.clientWidth,H=vw.clientHeight;fit=Math.min(W/CW,H/CH);s=fit;x=(W-CW*s)/2;y=(H-CH*s)/2;apply();};
+const zoomAt=(f,cx,cy)=>{const ns=Math.min(Math.max(s*f,fit*.8),fit*16);x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;apply();};
+new ResizeObserver(reset).observe(vw);
+async function render(url){
+  const my=++job;$("#ld").hidden=false;cv.style.visibility="hidden";
+  try{
+    const pdf=await pdfjsLib.getDocument(url).promise;const pg=await pdf.getPage(1);
+    const v0=pg.getViewport({scale:1});const k=Math.min(3800/Math.max(v0.width,v0.height),(innerWidth<700?2.6:4));
+    const vp=pg.getViewport({scale:k});cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);CW=cv.width;CH=cv.height;
+    const ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,CW,CH);
+    await pg.render({canvasContext:ctx,viewport:vp}).promise;
+    if(my!==job)return;reset();cv.style.visibility="visible";$("#ld").hidden=true;
+    if(G&&!RM)G.from(cv,{opacity:0,duration:.35});
+  }catch(err){$("#ld").textContent="ما قدرنا نفتح المخطط هنا. افتحه من زر PDF.";}
+}
+$("#bView").addEventListener("click",()=>{if(!cur)return;$("#ovt").textContent=cur.name;$("#ovp").href=cur.url;ov.hidden=false;$("#ld").textContent="جاري فتح المخطط…";
+  if(cv.dataset.u!==cur.url){cv.dataset.u=cur.url;render(cur.url);}else reset();
+  if(G&&!RM)G.from(vw,{scale:.96,opacity:0,duration:.3});$("#ovx").focus();});
+const close=()=>{ov.hidden=true;$("#bView").focus();};
+$("#ovx").addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)close();});
+vw.addEventListener("wheel",e=>{e.preventDefault();const r=vw.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+vw.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;vw.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);last=[e.clientX,e.clientY];if(pts.size===2){const p=[...pts.values()];d0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);s0=s;}});
+vw.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);const r=vw.getBoundingClientRect();
+  if(pts.size===2){const p=[...pts.values()];const d=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);zoomAt((s0*d/d0)/s,(p[0][0]+p[1][0])/2-r.left,(p[0][1]+p[1][1])/2-r.top);}
+  else if(last){x+=e.clientX-last[0];y+=e.clientY-last[1];last=[e.clientX,e.clientY];apply();}});
+const up=e=>{pts.delete(e.pointerId);last=pts.size===1?[...pts.values()][0]:null;};
+vw.addEventListener("pointerup",up);vw.addEventListener("pointercancel",up);
+vw.querySelector(".zm").addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(!b)return;const z=+b.dataset.z;if(!z){reset();return;}zoomAt(z,vw.clientWidth/2,vw.clientHeight/2);});
+draw(false);
+if(G&&!RM){
+  G.from(".hdin>*",{y:-14,opacity:0,duration:.5,stagger:.1,ease:"power2.out"});
+  G.from(".stripe",{scaleX:0,transformOrigin:"right",duration:.8,ease:"power3.out"});
+  G.from(".card",{y:22,opacity:0,duration:.55,stagger:.1,delay:.15,ease:"power2.out"});
+  G.from(".reg",{y:10,opacity:0,duration:.4,stagger:.06,delay:.6,ease:"power2.out"});
+}
+}
+</script>
+</body>
+</html>

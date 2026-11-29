@@ -1,0 +1,127 @@
+{
+"cut": [
+{
+"a": "20E40",
+"b": "1F734",
+"why": "QW3 ref: yellow dot on SMRT 4543 right port; line to riser QW4-234-38A not connected"
+},
+{
+"a": "2BFCF",
+"b": "C155",
+"why": "QW7 ref: tie slash SMRT QW11/12-364B open"
+},
+{
+"a": "2BFCF",
+"b": "1FFAE",
+"why": "QW7 ref: tie slash SMRT QW11/12-364B open"
+},
+{
+"a": "2BFCF",
+"b": "1FFEE",
+"why": "QW7 ref: tie slash SMRT QW11/12-364B open"
+},
+{
+"a": "1956",
+"b": "2845B",
+"why": "QW7/QW11-12 refs: QW7-327-68 hops over QW7 at recloser QW7-324A"
+},
+{
+"a": "1A437",
+"b": "2845B",
+"why": "same hop, QW7 vertical line"
+},
+{
+"a": "23D92",
+"b": "5DDD",
+"why": "AF5 ref: yellow dot on SMRT 75796 east port; line east is AF3"
+},
+{
+"a": "245D9",
+"b": "24606",
+"why": "AF11 ref: yellow dot on SMRT 80117 left port"
+},
+{
+"a": "22C71",
+"b": "283F8",
+"why": "AF6 ref: double slash AF3-8-12 is the open point"
+},
+{
+"a": "22C72",
+"b": "283F8",
+"why": "AF6 ref: second slash of AF3-8-12"
+},
+{
+"a": "283F9",
+"b": "283F8",
+"why": "AF6 ref: riser under the AF3-8-12 double slash"
+},
+{
+"a": "2034D",
+"b": "2033D",
+"why": "AW10 ref: S fuse between AW10 and AW2/5 is the end of AW10"
+},
+{
+"a": "273F9",
+"b": "2795F",
+"why": "BNE8 ref: BNE8 ends at PF1 29566/80764"
+},
+{
+"a": "2AF48",
+"b": "7955",
+"why": "BNE8 ref: branch BNE4-34-221-51 beyond risers at 47 not BNE8"
+},
+{
+"a": "23DED",
+"b": "23DF0",
+"why": "AF5 ref: housing ring (Ain Bin Fuhaid) not AF5"
+},
+{
+"a": "21C10",
+"b": "21141",
+"why": "QM10 ref: yellow dot on SMRT 80043 east port"
+},
+{
+"a": "4AED6",
+"b": "38C06",
+"why": "UJ2 ref: arrow UJ19-114 does not touch line to arrow 1B"
+},
+{
+"a": "4AE5B",
+"b": "4AE5D",
+"why": "UJ2 ref: recloser AP6-344-2C has the yellow open point"
+},
+{
+"a": "4C0A1",
+"b": "4C0A0",
+"why": "28-11 file: new RMU 80896 (QW8-60A) has a yellow dot on the port of the line to arrow 60A: that port is open (QW6/QW8 split here)"
+},
+{
+"a": "4C083",
+"b": "4C07C",
+"why": "28-11 file: new RMU 80898 has a yellow dot on the port of the line to arrow 65: that port is open"
+},
+{
+"a": "4AF2B",
+"b": "4C0CD",
+"why": "28-11 file: new unit 75972 (*U194) has a yellow dot on its port to the arrow-67 line: that port is open"
+}
+],
+"join": [
+{
+"a": "19297",
+"b": "19298",
+"why": "QW3 ref: two small circles (cable link) at 25033 conduct"
+}
+],
+"joinxy": [
+{
+"xy": [
+-50.574,
+89.9979,
+-50.4536,
+89.9979
+],
+"why": "UJ2 ref: SMRT 80317 port 90.0 closed"
+}
+]
+}
