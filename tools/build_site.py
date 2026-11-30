@@ -11,6 +11,7 @@ for r in ('r33','u33','m33','q33'):
 shutil.rmtree(S+'/pdf',ignore_errors=True)
 # full region maps (region_map.py): vector PDF for the preview + small picture for the page
 os.makedirs(S+'/maps',exist_ok=True); os.makedirs(S+'/img',exist_ok=True)
+shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'se-mark.png'),S+'/img/se-mark.png')  # header logo (was lost in the 30-11 upload)
 for fn in glob.glob(os.environ.get('MAPS','/home/claude/out/maps3')+'/*'):
     shutil.copy(fn,S+('/img/' if fn.endswith('.jpg') else '/maps/')+os.path.basename(fn))
 DATA=[]; stat={}
