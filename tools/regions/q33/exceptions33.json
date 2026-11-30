@@ -1,0 +1,49 @@
+{
+ "conduct_box": [
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    84.803861,
+    11.023527999999999,
+    85.08636100000001,
+    11.313528
+   ]
+  },
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    81.920506,
+    16.232235,
+    82.20300600000002,
+    16.522235000000002
+   ]
+  },
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    34.896278,
+    11.388881999999999,
+    35.178777999999994,
+    11.678882
+   ]
+  },
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    93.374993,
+    10.083385,
+    93.65749300000002,
+    10.373385
+   ]
+  },
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    102.153289,
+    12.893961,
+    102.43578900000001,
+    13.183961
+   ]
+  }
+ ]
+}

@@ -135,8 +135,10 @@ if T138:
             if re.fullmatch(r'\d{3,5}',_t): _st.append((math.hypot(f(x,10)-bx,f(x,20)-by),_t))
     STNO=st_name.strip() or st_no.strip() or (min(_st)[1] if _st and min(_st)[0]<20 else '')
     if _st: print('station number from file:',min(_st)[1],'at',round(min(_st)[0],1))
+    # Ibrahim 30-11 (S2805 8842): the side is the way the feeder leaves its breaker, not where most of the network lies
+    _loc=[sub[k][j] for k in R['subs'] for j in (4,6) if math.hypot(sub[k][j-1]-bx,sub[k][j]-by)<0.9 and abs(sub[k][j]-by)>0.02]
     _ys=sorted((sub[k][4]+sub[k][6])/2 for k in R['subs'])
-    FUP=(_ys[len(_ys)//2]>by) if _ys else True
+    FUP=(sum(1 for v in _loc if v>by)>=sum(1 for v in _loc if v<by)) if _loc else ((_ys[len(_ys)//2]>by) if _ys else True)
     xs+=[bx-3.6,bx+1.2]; ys+=([BUSY-1.1,BUSY+1.4] if FUP else [BUSY-1.5,BUSY+0.9])
 else:
     xs+=[bx-7.5]; ys+=[title_top]
@@ -207,13 +209,27 @@ def track_of(raw):
     m=re.search(r'\\T([0-9.]+);',raw or '')
     return float(m.group(1)) if m else 1.0
 def clean(s):
-    s=re.sub(r'\\[A-Za-z][^;\\]*;','',s).replace('\\P',' ').replace('{','').replace('}','').strip()
+    s=re.sub(r'\\[A-Za-z][^;\\]*;','',s).replace('\\P','\n').replace('{','').replace('}','')
+    # Ibrahim 29-11: MicroStation underline/overline codes (\L \l \O \o \K \k, %%u %%o) are formatting, never text
+    s=re.sub(r'\\[LlOoKk]','',s); s=re.sub(r'%%[uUoO]','',s)
     try: s=s.encode('latin-1').decode('utf-8','ignore')
     except Exception: pass
+    s='\n'.join(l.strip() for l in s.split('\n') if l.strip())
+    s=s.replace('%%d','°').replace('%%D','°').replace('%%c','Ø').replace('%%C','Ø').replace('%%p','±').replace('%%P','±').strip()
     return s
 TB=[]
-CHW=0.70
+# Ibrahim 30-11: letters must sit close together like MicroStation (no stretching to fill the cell)
+CHW=float(os.environ.get('CHWV','0'))
 def draw_text(s,x,y,h,rot,ap,c,fp=None,z=4,T=1.0):
+    if '\n' in s:
+        # Ibrahim 30-11: text written on several lines in MicroStation stays on several lines (SMRT / AW12B-2 / SW-1)
+        L=s.split('\n'); n=len(L); step=h*5/3; ha=(ap-1)%3; va=(ap-1)//3
+        top={0:0.0,1:((n-1)*step+h)/2,2:(n-1)*step+h}[va]
+        r=math.radians(rot); dx,dy=math.sin(r),-math.cos(r)
+        for k,l in enumerate(L):
+            o=k*step-top
+            draw_text(l,x+dx*o,y+dy*o,h,rot,1+ha,c,fp,z,T)
+        return
     X,Y=tp(x,y); H=h*sc
     if H<0.7: return
     ha=(ap-1)%3; va=(ap-1)//3
@@ -231,6 +247,20 @@ def draw_text(s,x,y,h,rot,ap,c,fp=None,z=4,T=1.0):
     px,py=X+ux*dx0+vx*dy0, Y+uy*dx0+vy*dy0
     _c=[(X+ux*dx0+vx*dy0+ux*a_+vx*b_,Y+uy*dx0+vy*dy0+uy*a_+vy*b_) for a_ in (0,W) for b_ in (0,H)]
     TB.append((min(p[0] for p in _c),min(p[1] for p in _c),max(p[0] for p in _c),max(p[1] for p in _c)))
+    if os.environ.get('STRETCH'):
+        # Ibrahim 30-11: letters were spaced out; widen each letter to fill its MicroStation cell instead of leaving gaps
+        from matplotlib.textpath import TextPath
+        from matplotlib.patches import PathPatch
+        from matplotlib.transforms import Affine2D
+        for ch,ga,a in zip(s,g,advs):
+            if ch!=' ':
+                k=min(a/ga,1.6) if ga>0 else 1.0
+                tpth=TextPath((0,0),ch,size=fs,prop=THIN)
+                tr=Affine2D().scale(k*0.98,1).rotate_deg(rot).translate(px,py)
+                ax.add_patch(PathPatch(tr.transform_path(tpth),color=c,lw=0,zorder=z))
+            px+=ux*a; py+=uy*a
+        ax.text(X,Y,s,fontsize=fs*0.5,alpha=0,rotation=rot,ha=['left','center','right'][ha],va=['top','center','baseline'][va],rotation_mode='anchor')
+        return
     for ch,a in zip(s,advs):
         if ch!=' ': ax.text(px,py,ch,fontproperties=THIN,fontsize=fs,rotation=rot,ha='left',va='baseline',color=c,rotation_mode='anchor',zorder=z)
         px+=ux*a; py+=uy*a

@@ -10,7 +10,7 @@ rep=[
  ("if _buses and _risers:","if False:"),
  ("    if math.hypot(_x-f(e[breaker],10),_y-f(e[breaker],20))>60: continue\n",""),
  ("xs+=[bx-7.5]; ys+=[title_top]",""),
- ("    if H<0.7 or not s: return","    if H<float(os.environ.get('MINH','0.7')) or not s: return"),
+ ("    if H<0.7 or not s: return","    if H<float(os.environ.get('MINH','0.7')) or not s: return\n    _IDX.append((s,round(X,1),round(PH-Y,1)))"),
 ]
 for a,b_ in rep:
     assert a in src,a[:60]; src=src.replace(a,b_)
@@ -21,6 +21,16 @@ src=src.replace("fig.savefig(outbase+'.pdf'); fig.savefig(outbase+'_preview.png'
 e,b,t=pickle.load(open(d+'/parsed.pkl','rb')); G2=pickle.load(open(d+'/g2.pkl','rb')); P=pickle.load(open(d+'/prims.pkl','rb'))
 TX=[i for i,x in enumerate(e) if x['type'] in('TEXT','MTEXT')]
 GE=[i for i,x in enumerate(e) if x['type'] not in('TEXT','MTEXT')]
-_S={'geo':GE,'discs':[],'texts':TX}; _OUT=os.path.abspath(out)
+_S={'geo':GE,'discs':[],'texts':TX}; _OUT=os.path.abspath(out); _IDX=[]
 os.chdir(E)
 exec(compile(src,'region_map','exec'))
+
+# search index for the site (Ibrahim 29-11): every label with its place on the page (points, top-left origin)
+import json,re as _re
+idx={}
+for t,X,Y in _IDX:
+    t=t.strip()
+    if len(_re.sub(r'\W','',t))<2: continue
+    idx.setdefault(t,[]).append([X,Y])
+json.dump({'w':PW,'h':PH,'t':[[k]+v for k,v in idx.items()]},open(_OUT[:-4]+'.json','w'),ensure_ascii=False,separators=(',',':'))
+print('index',len(idx))

@@ -7,7 +7,7 @@ import matplotlib.font_manager as fm
 TITLEFONT='TitleBold.ttf'
 fm.fontManager.addfont(TITLEFONT); CAIRO=fm.FontProperties(fname=TITLEFONT)
 import colorsys
-LIB='Inter-Light.ttf'
+LIB=os.environ.get('TXTFONT','Inter-Light.ttf')
 fm.fontManager.addfont(LIB); THIN=fm.FontProperties(fname=LIB)
 from fontTools.ttLib import TTFont as _TT
 _tt=_TT(LIB); _cmap=_tt.getBestCmap(); _hm=_tt['hmtx']; _upm=_tt['head'].unitsPerEm
@@ -120,6 +120,8 @@ TH=0.75
 TLY=st_ly if st_ly is not None else by+1.15
 if st_ly is None:
     _near=[(sub[si][4]+sub[si][6])/2 for si in R['subs'] if math.hypot((sub[si][3]+sub[si][5])/2-bx,(sub[si][4]+sub[si][6])/2-by)<0.6]
+    # Ibrahim 30-11 (IC5 9066): a long first line has its middle far away, so also look at line ends touching the breaker
+    if not _near: _near=[sub[si][k] for si in R['subs'] for k in (4,6) if math.hypot(sub[si][k-1]-bx,sub[si][k]-by)<0.9]
     if _near and sum(_near)/len(_near)>by: TLY=by-0.5
 # Ibrahim 28-11: station on the outside, feeder name on the inside (the side the feeder runs to)
 _nr=[(sub[si][4]+sub[si][6])/2 for si in R['subs'] if math.hypot((sub[si][3]+sub[si][5])/2-bx,(sub[si][4]+sub[si][6])/2-by)<1.5]
@@ -193,13 +195,27 @@ def track_of(raw):
     m=re.search(r'\\T([0-9.]+);',raw or '')
     return float(m.group(1)) if m else 1.0
 def clean(s):
-    s=re.sub(r'\\[A-Za-z][^;\\]*;','',s).replace('\\P',' ').replace('{','').replace('}','').strip()
+    s=re.sub(r'\\[A-Za-z][^;\\]*;','',s).replace('\\P','\n').replace('{','').replace('}','')
+    # Ibrahim 29-11: MicroStation underline/overline codes (\L \l \O \o \K \k, %%u %%o) are formatting, never text
+    s=re.sub(r'\\[LlOoKk]','',s); s=re.sub(r'%%[uUoO]','',s)
     try: s=s.encode('latin-1').decode('utf-8','ignore')
     except Exception: pass
+    s='\n'.join(l.strip() for l in s.split('\n') if l.strip())
+    s=s.replace('%%d','°').replace('%%D','°').replace('%%c','Ø').replace('%%C','Ø').replace('%%p','±').replace('%%P','±').strip()
     return s
 TB=[]
-CHW=0.70
+# Ibrahim 30-11: letters must sit close together like MicroStation (no stretching to fill the cell)
+CHW=float(os.environ.get('CHWV','0'))
 def draw_text(s,x,y,h,rot,ap,c,fp=None,z=4,T=1.0):
+    if '\n' in s:
+        # Ibrahim 30-11: text written on several lines in MicroStation stays on several lines (SMRT / AW12B-2 / SW-1)
+        L=s.split('\n'); n=len(L); step=h*5/3; ha=(ap-1)%3; va=(ap-1)//3
+        top={0:0.0,1:((n-1)*step+h)/2,2:(n-1)*step+h}[va]
+        r=math.radians(rot); dx,dy=math.sin(r),-math.cos(r)
+        for k,l in enumerate(L):
+            o=k*step-top
+            draw_text(l,x+dx*o,y+dy*o,h,rot,1+ha,c,fp,z,T)
+        return
     X,Y=tp(x,y); H=h*sc
     if H<0.7 or not s: return
     ha=(ap-1)%3; va=(ap-1)//3
@@ -217,6 +233,20 @@ def draw_text(s,x,y,h,rot,ap,c,fp=None,z=4,T=1.0):
     px,py=X+ux*dx0+vx*dy0, Y+uy*dx0+vy*dy0
     _c=[(X+ux*dx0+vx*dy0+ux*a_+vx*b_,Y+uy*dx0+vy*dy0+uy*a_+vy*b_) for a_ in (0,W) for b_ in (0,H)]
     TB.append((min(p[0] for p in _c),min(p[1] for p in _c),max(p[0] for p in _c),max(p[1] for p in _c)))
+    if os.environ.get('STRETCH'):
+        # Ibrahim 30-11: letters were spaced out; widen each letter to fill its MicroStation cell instead of leaving gaps
+        from matplotlib.textpath import TextPath
+        from matplotlib.patches import PathPatch
+        from matplotlib.transforms import Affine2D
+        for ch,ga,a in zip(s,g,advs):
+            if ch!=' ':
+                k=min(a/ga,1.6) if ga>0 else 1.0
+                tpth=TextPath((0,0),ch,size=fs,prop=THIN)
+                tr=Affine2D().scale(k*0.98,1).rotate_deg(rot).translate(px,py)
+                ax.add_patch(PathPatch(tr.transform_path(tpth),color=c,lw=0,zorder=z))
+            px+=ux*a; py+=uy*a
+        ax.text(X,Y,s,fontsize=fs*0.5,alpha=0,rotation=rot,ha=['left','center','right'][ha],va=['top','center','baseline'][va],rotation_mode='anchor')
+        return
     for ch,a in zip(s,advs):
         if ch!=' ': ax.text(px,py,ch,fontproperties=THIN,fontsize=fs,rotation=rot,ha='left',va='baseline',color=c,rotation_mode='anchor',zorder=z)
         px+=ux*a; py+=uy*a
@@ -324,14 +354,17 @@ def place_name(X0,Y0,up):
     fs=TH*sc*1.3; w=0.52*fs*len(feeder); h=0.74*fs; m=0.22*fs
     bxp=tp(bx,by)[0]; step=0.6*sc
     cxp=tp(cxs,ly)[0]
-    xs_c=[X0,cxp-w/2,bxp+0.45*sc,bxp-0.45*sc-w,bxp+1.6*sc,X0-2.5*sc]
+    # Ibrahim 29-11 (2): as close to the breaker as the free space allows
+    xs_c=[bxp-0.25*sc-w-j*0.3*sc for j in range(12)]+[bxp+0.25*sc+j*0.3*sc for j in range(8)]
+    bY=tp(bx,by)[1]
     best=None
-    for k,dy in enumerate((0,1,2,3)):
+    for k,dy in enumerate((0,0.5,1,1.5,2,3)):
         for j,xc in enumerate(xs_c):
             yb=(Y0+dy*step) if up else (Y0-dy*step-h)
             if xc<10 or xc+w>PW-10 or yb<10 or yb+h>PH-10: continue
             sc_=_segs_cross(xc-m,yb-m,xc+w+m,yb+h+m)
-            key=(sc_,k,j)
+            d=abs((xc+w/2)-bxp)+abs((yb+h/2)-bY)
+            key=(sc_>0,d)
             if best is None or key<best[0]: best=(key,xc,yb)
     if best is None: return X0,Y0
     return best[1],(best[2] if up else best[2]+h)

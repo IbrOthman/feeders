@@ -1,0 +1,85 @@
+{
+ "conduct_box": [
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    192.62105527469,
+    -1.55195842665,
+    192.91634873719,
+    -1.24879943665
+   ]
+  },
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    237.55976700000002,
+    39.535371000000005,
+    237.78976699999998,
+    39.771371
+   ]
+  },
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    222.264056,
+    20.312966999999997,
+    222.49405599999997,
+    20.548967
+   ]
+  },
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    224.311201,
+    28.515124999999998,
+    224.54120099999997,
+    28.751125000000002
+   ]
+  },
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    218.62247700000003,
+    34.089138000000005,
+    218.852477,
+    34.325138
+   ]
+  },
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    220.451656,
+    34.089138000000005,
+    220.68165599999998,
+    34.325138
+   ]
+  },
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    234.04338900000002,
+    36.596703000000005,
+    234.27338899999998,
+    36.832703
+   ]
+  },
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    215.53791500000003,
+    19.304857999999996,
+    215.767915,
+    19.540858
+   ]
+  },
+  {
+   "why": "in-line recloser (S box) on the network, not a station breaker: only yellow dots stop a feeder",
+   "box": [
+    207.80391500000002,
+    18.041916999999998,
+    208.03391499999998,
+    18.277917000000002
+   ]
+  }
+ ]
+}

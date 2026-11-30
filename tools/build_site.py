@@ -2,7 +2,7 @@
 import json,os,shutil,glob,urllib.parse
 O=os.environ.get('OUT','/home/claude/out/pdf'); S=os.environ.get('SITE','/home/claude/site'); MONTH='11-2026'
 REG={'r33':('بريدة','33'),'u33':('عنيزة','33'),'m33':('المذنب','33'),'q33':('القبة','33'),'r138':('بريدة','13.8'),'u138':('عنيزة','13.8'),'m138':('المذنب','13.8')}
-SKIP={('r33','AW4'),('r33','AW6'),('r33','AW7'),('r33','AW9'),('q33','AW1'),('q33','AW5'),('q33','AW10'),('q33','AW12')}   # AW feeders: network is in the other file
+SKIP={('r33','IC5'),('r33','IC6'),('r33','AW4'),('r33','AW6'),('r33','AW7'),('r33','AW9'),('q33','AW1'),('q33','AW5'),('q33','AW10'),('q33','AW12')}   # AW feeders: network is in the other file; IC5/IC6 (9066) go TO UNAYZAH: pulled from the Unaizah file
 HOLD=set(json.load(open('/home/claude/eng/hold.json'))) if os.path.exists('/home/claude/eng/hold.json') else set()   # feeders held back after review
 import pickle
 names={}
@@ -11,8 +11,8 @@ for r in ('r33','u33','m33','q33'):
 shutil.rmtree(S+'/pdf',ignore_errors=True)
 # full region maps (region_map.py): vector PDF for the preview + small picture for the page
 os.makedirs(S+'/maps',exist_ok=True); os.makedirs(S+'/img',exist_ok=True)
-for fn in glob.glob('/home/claude/out/maps/*'):
-    shutil.copy(fn,S+('/maps/' if fn.endswith('.pdf') else '/img/')+os.path.basename(fn))
+for fn in glob.glob(os.environ.get('MAPS','/home/claude/out/maps3')+'/*'):
+    shutil.copy(fn,S+('/img/' if fn.endswith('.jpg') else '/maps/')+os.path.basename(fn))
 DATA=[]; stat={}
 for code,(rg,v) in REG.items():
     idx=json.load(open('%s/%s/index_%s.json'%(O,code,code)))

@@ -15,7 +15,9 @@ Feeder lists: regions/<code>/feeders33.json -> feeders33.pkl (json.load then pic
    - 33: [env] check33.py <dir> ; classify33.py <dir>
    - 13.8: [DECOR=1 for u138] check138r.py <dir> ; classify138r.py <dir>
 5. Selection + PDFs: [env] batch_sel.py <dir> 33|138 ; batch_pdf.py <dir> 33|138 <out>/<code> 11-2026
-6. Site: build_site.py -> site/ (index.html + img + pdf). Upload site/ to GitHub IbrOthman/feeders (Pages).
+5b. Region maps (whole network, for the site preview): region_map.py <dir> /home/claude/out/maps/<map>.pdf with MINH=0.05 and the region env; JPG = pdftoppm -r 36 -jpeg -singlefile. Map names: r33 brauda, r138 buraydah138, u33 uniza, u138 uniza138, m33 muzinb, m138 muzinb138, q33 qaba33.
+   PDFs use Type3 text (PDFFONT default 3): the only kind the site preview (pdf.js) shows correctly, Arabic included.
+6. Site: [OUT=<pdf dir>] build_site.py -> site/ (index.html + img + pdf). Upload site/ to GitHub IbrOthman/feeders (Pages).
 
 Region env:
 - u33: SMRTLEFT=1 TINYSKIP=0.02 NEARJOIN=0.1 UBLOCK=65,33,3355 (UBLOCK = BUS B lines + SCECO border, entity indexes of this DXF)

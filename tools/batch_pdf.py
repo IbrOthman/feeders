@@ -60,6 +60,7 @@ def split_ok(w,frag):
     return all(seg(p) for p in parts)
 for (feeder,st),v in sorted(ALL.items()):
     if only and feeder not in only: continue
+    if os.environ.get('ONLYST') and st!=os.environ['ONLYST']: continue
     rec=dict(f=feeder,s=st)
     if 'bad' in v: rec['bad']=v['bad']; idx.append(rec); continue
     base=feeder.replace('/','.')+('_'+st if mode=='138' else '')+' -'+month
